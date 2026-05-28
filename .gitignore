@@ -4,3 +4,4 @@ dist/
 *.vsix
 .DS_Store
 .vscode-test/
+package-lock.json
