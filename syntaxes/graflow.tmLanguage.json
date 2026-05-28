@@ -1,0 +1,93 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Graflow",
+  "scopeName": "source.graflow",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#brackets"
+    },
+    {
+      "include": "#nodes"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.documentation.graflow",
+          "begin": "/\\*\\*",
+          "end": "\\*/"
+        },
+        {
+          "name": "comment.block.graflow",
+          "begin": "/\\*",
+          "end": "\\*/"
+        },
+        {
+          "name": "comment.line.double-slash.graflow",
+          "begin": "//",
+          "end": "$"
+        },
+        {
+          "name": "comment.line.number-sign.graflow",
+          "begin": "#",
+          "end": "$"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arrow.graflow",
+          "match": "->"
+        }
+      ]
+    },
+    "brackets": {
+      "patterns": [
+        {
+          "name": "punctuation.definition.group.begin.graflow",
+          "match": "\\["
+        },
+        {
+          "name": "punctuation.definition.group.end.graflow",
+          "match": "\\]"
+        },
+        {
+          "name": "punctuation.separator.sequence.graflow",
+          "match": ","
+        }
+      ]
+    },
+    "nodes": {
+      "patterns": [
+        {
+          "name": "meta.node.graflow",
+          "begin": "([a-zA-Z0-9_\\.\\-@:]+)\\s*\\(",
+          "beginCaptures": {
+            "1": {
+              "name": "entity.name.tag.node.graflow"
+            }
+          },
+          "end": "\\)",
+          "patterns": [
+            {
+              "name": "string.unquoted.metadata.graflow",
+              "match": "[^\\)]+"
+            }
+          ]
+        },
+        {
+          "name": "entity.name.tag.node.graflow",
+          "match": "[a-zA-Z0-9_\\.\\-@:]+"
+        }
+      ]
+    }
+  }
+}
